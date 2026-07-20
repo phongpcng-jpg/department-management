@@ -1,5 +1,8 @@
 package com.example.department_management.models.entities;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,5 +24,10 @@ public class Department {
 
     @Column(length = 100)
     private String description;
+
+    @OneToMany(mappedBy = "department")
+    @ToString.Exclude
+    @Builder.Default
+    private List<Employee> employees = new ArrayList<>();
 
 }
