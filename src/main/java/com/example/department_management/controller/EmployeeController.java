@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.department_management.message.EmployeeMessage;
 import com.example.department_management.models.dtos.request.EmployeeCreateDTO;
+import com.example.department_management.models.dtos.response.EmployeeResponseDTO;
 import com.example.department_management.models.dtos.wrapper.ApiResponse;
-import com.example.department_management.models.entities.Employee;
 import com.example.department_management.models.enums.ResponseStatus;
 import com.example.department_management.services.IEmployeeService;
 
@@ -25,12 +25,12 @@ public class EmployeeController {
     private final IEmployeeService employeeService;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Employee>> createEmployee(
+    public ResponseEntity<ApiResponse<EmployeeResponseDTO>> createEmployee(
             @Valid @RequestBody EmployeeCreateDTO dto){
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(
-                    ApiResponse.<Employee>builder()
+                    ApiResponse.<EmployeeResponseDTO>builder()
                         .status(ResponseStatus.SUCCESS)
                         .message(EmployeeMessage.CREATE_SUCCESS)
                         .data(employeeService.createEmployee(dto))
