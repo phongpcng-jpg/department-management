@@ -6,4 +6,7 @@ public final class CommonMessage {
 
     public static final String FAIL="FAIL";
 
+    public static final String VALIDATION_FAILED =
+        "Dữ liệu không hợp lệ.";
+
 }
