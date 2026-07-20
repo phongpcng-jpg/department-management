@@ -1,5 +1,7 @@
 package com.example.department_management.models.dtos.wrapper;
 
+import com.example.department_management.models.enums.ResponseStatus;
+
 import lombok.*;
 
 @Getter
@@ -9,7 +11,7 @@ import lombok.*;
 @AllArgsConstructor
 public class ApiResponse<T> {
 
-    private String status;
+    private ResponseStatus status;
 
     private String message;
 
