@@ -6,4 +6,7 @@ import com.example.department_management.models.entities.Employee;
 
 public interface IEmployeeRepository
         extends JpaRepository<Employee,Long> {
+
+    boolean existsByEmail(String email);
+
 }
